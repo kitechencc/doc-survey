@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>臺灣紀錄長片盤點問卷（2023–2025）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f4ef; --paper:#fffdf9; --ink:#22211f; --ink2:#5d5a54; --ink3:#8f8b83;
+    --line:#e3dfd6; --accent:#8a4b2f; --accent-soft:#f3e7df; --ok:#4f6b4a; --warn:#a1452b;
+    --radius:10px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC",system-ui,sans-serif;}
+  h1,h2,h3{font-family:"Noto Serif TC",serif;font-weight:700;line-height:1.4;margin:0}
+  button{font:inherit;cursor:pointer}
+  .app{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+  aside{background:var(--paper);border-right:1px solid var(--line);padding:28px 22px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:22px}
+  .brand small{display:block;color:var(--ink3);font-size:12px;letter-spacing:.12em}
+  .brand h2{font-size:19px;margin-top:4px}
+  .overall{background:var(--bg);border-radius:var(--radius);padding:14px 16px}
+  .overall .row{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2)}
+  .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:8px}
+  .bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+  nav ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+  nav button{width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;display:flex;gap:12px;align-items:center;color:var(--ink)}
+  nav button:hover{background:var(--bg)}
+  nav button.active{background:var(--accent-soft)}
+  nav button:disabled{opacity:.4;cursor:default;background:none}
+  .ring{width:34px;height:34px;flex:none;position:relative}
+  .ring svg{transform:rotate(-90deg)}
+  .ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;color:var(--ink2)}
+  .ring.done span{color:var(--ok);font-size:14px}
+  .navtxt b{display:block;font-weight:500;font-size:15px;line-height:1.4}
+  .navtxt small{color:var(--ink3);font-size:12px}
+  .sub{margin:2px 0 6px 46px;display:flex;flex-direction:column}
+  .sub button{padding:4px 8px;font-size:13px;color:var(--ink2);gap:8px}
+  .sub .dot{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--ink3);flex:none}
+  .sub .dot.on{background:var(--ok);border-color:var(--ok)}
+  .side-foot{margin-top:auto;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--ink3)}
+  .btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 16px;border-radius:8px}
+  .btn:hover{border-color:var(--ink3)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{filter:brightness(1.07)}
+  .btn.primary:disabled{background:var(--ink3);border-color:var(--ink3);cursor:not-allowed;filter:none}
+  .btn.ghost{border-color:transparent;background:none;color:var(--ink2)}
+  .btn.small{padding:6px 12px;font-size:13px}
+  main{padding:56px 64px 120px;max-width:860px;width:100%}
+  .eyebrow{color:var(--accent);font-size:13px;letter-spacing:.14em;margin-bottom:10px}
+  .lead{font-size:17px;color:var(--ink2);margin:18px 0 0}
+  .prose p{margin:0 0 14px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;margin-top:28px}
+  .meta{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+  .meta div{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+  .meta b{display:block;font-family:"Noto Serif TC",serif;font-size:20px}
+  .meta small{color:var(--ink3);font-size:13px}
+  .actions{display:flex;gap:12px;align-items:center;margin-top:36px;flex-wrap:wrap}
+  .actions .spacer{flex:1}
+  .q{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-top:18px;scroll-margin-top:24px}
+  .q.missing{border-color:var(--warn)}
+  .q h3{font-family:"Noto Sans TC",sans-serif;font-weight:500;font-size:17px}
+  .q h3 .no{color:var(--accent);margin-right:8px;font-weight:700}
+  .q h3 .req{color:var(--warn);font-size:13px;margin-left:6px;font-weight:400}
+  .q .help{color:var(--ink3);font-size:14px;margin:4px 0 0}
+  .opts{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+  .opt{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;transition:background .15s,border-color .15s}
+  .opt:hover{border-color:var(--ink3)}
+  .opt.sel{background:var(--accent-soft);border-color:var(--accent)}
+  .opt input{margin-top:6px;accent-color:var(--accent)}
+  .other-in{margin:4px 0 0 32px}
+  input[type=text],input[type=email],input[type=tel],textarea,input[type=number],select{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:#fff;color:var(--ink)}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+  textarea{min-height:110px;resize:vertical;margin-top:14px}
+  .shortin{margin-top:14px}
+  .numin{margin-top:14px;display:flex;align-items:center;gap:10px;max-width:240px}
+  .numin span{color:var(--ink3);white-space:nowrap}
+  table.matrix{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+  .matrix th{font-weight:400;color:var(--ink3);font-size:12px;padding:6px 4px;text-align:center}
+  .matrix td{border-top:1px solid var(--line);padding:8px 4px;text-align:center}
+  .matrix td:first-child{text-align:left;color:var(--ink)}
+  .matrix input{accent-color:var(--accent);width:18px;height:18px}
+  .alloc{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+  .alloc .r{display:grid;grid-template-columns:1fr 110px;gap:12px;align-items:center}
+  .alloc .r label{font-size:14px}
+  .alloc .r label small{display:block;color:var(--ink3);font-size:12px}
+  .alloc .num{position:relative}
+  .alloc .num input{padding-right:30px;text-align:right}
+  .alloc .num span{position:absolute;right:12px;top:9px;color:var(--ink3)}
+  .alloc .sum{font-size:14px;text-align:right;color:var(--ink2)}
+  .alloc .sum.bad{color:var(--warn)}
+  .alloc .sum.good{color:var(--ok)}
+  .empty-dep{color:var(--ink3);font-size:14px;margin-top:12px;font-style:italic}
+  .rowsel{margin-top:14px}
+  .rowsel .r{display:grid;grid-template-columns:1fr 240px;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+  .rowsel .r:first-child{border-top:0}
+  .rowsel .r label{font-size:14px}
+  .rowsel .r label small{display:block;color:var(--ink3);font-size:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .chips.col{flex-direction:column}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font-size:14px;color:var(--ink);text-align:left}
+  .chip:hover{border-color:var(--ink3)}
+  .chip.sel{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:500}
+  .chip small{display:block;font-weight:400;color:var(--ink3);font-size:12px}
+  .sublbl{font-size:14px;color:var(--ink2);margin-top:14px}
+  .sublbl small{color:var(--ink3)}
+  .branch{border-left:3px solid var(--accent-soft);padding-left:14px;margin-top:10px}
+  .role .covers{color:var(--ink3);font-size:13px;margin-top:2px}
+  .chdet{margin:4px 0 6px 32px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .chdet label{font-size:12px;color:var(--ink3)}
+  .softbox{margin-top:14px;border-radius:8px;padding:12px 14px;font-size:14px}
+  .softbox.ok{background:#e6ede4;color:var(--ok)}
+  .softbox.bad{background:#f6e1da;color:var(--warn)}
+  .softbox.wait{background:var(--bg);color:var(--ink2)}
+  .review-list{list-style:none;padding:0;margin:16px 0 0}
+  .review-list li{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+  .review-list li:first-child{border-top:0}
+  .tag{font-size:12px;padding:2px 10px;border-radius:20px;white-space:nowrap}
+  .tag.ok{background:#e6ede4;color:var(--ok)}
+  .tag.no{background:#f6e1da;color:var(--warn)}
+  .missing-list{margin:10px 0 0;padding-left:20px;color:var(--warn);font-size:14px}
+  .missing-list a{color:inherit;cursor:pointer}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:70}
+  .toast.show{opacity:1;transform:translateX(-50%)}
+  .notice{font-size:13px;color:var(--ink2);background:var(--accent-soft);border-radius:8px;padding:10px 14px;margin-top:24px}
+  .notice.stop{background:#f6e1da;color:var(--warn);font-size:15px;padding:14px 16px}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink2);margin-top:14px}
+  .check input{margin-top:6px;accent-color:var(--accent)}
+  .field{margin-top:14px}
+  .field label{display:block;font-size:14px;color:var(--ink2);margin-bottom:4px}
+  .ph{background:#fff4c9;padding:0 4px;border-radius:3px}
+  .resume{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+  .resume p{margin:0;line-height:1.6}
+  .modal-bg{position:fixed;inset:0;background:rgba(34,33,31,.35);display:none;align-items:center;justify-content:center;z-index:60;padding:20px}
+  .modal-bg.show{display:flex}
+  .modal{background:var(--paper);border-radius:12px;max-width:460px;width:100%;padding:26px 26px 22px;box-shadow:0 20px 60px rgba(0,0,0,.18)}
+  .modal h3{font-size:20px}
+  .modal p{color:var(--ink2);font-size:14px;margin:10px 0 0}
+  .modal .linkrow{display:flex;gap:8px;margin-top:12px}
+  .modal .linkrow input{font-size:13px}
+  .modal .linkrow .btn{white-space:nowrap;flex:none}
+  .modal .err{color:var(--warn);font-size:13px;margin-top:8px;min-height:1em}
+  .mob-top{display:none}
+  @media (max-width:860px){
+    .app{grid-template-columns:1fr}
+    aside{position:fixed;inset:0 auto 0 0;width:86%;max-width:330px;z-index:40;transform:translateX(-100%);transition:transform .25s;box-shadow:0 0 40px rgba(0,0,0,.15)}
+    aside.open{transform:none}
+    .mob-top{display:flex;position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 16px;align-items:center;gap:12px}
+    .mob-top .bar{flex:1;margin:0}
+    main{padding:32px 20px 100px}
+    .meta{grid-template-columns:1fr}
+    .scrim{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:35}
+    .rowsel .r{grid-template-columns:1fr}
+    .chdet{grid-template-columns:1fr;margin-left:12px}
+    .q{padding:18px 16px}
+  }
+</style>
+</head>
+<body>
+<div class="mob-top">
+  <button class="btn" id="menuBtn" aria-label="開啟目錄">目錄</button>
+  <div class="bar"><i id="mobBar"></i></div>
+  <small id="mobPct" style="color:var(--ink3);font-size:12px">0%</small>
+</div>
+<div class="app">
+  <aside id="side">
+    <div class="brand">
+      <small>QUESTIONNAIRE</small>
+      <h2 id="brandTitle"></h2>
+    </div>
+    <div class="overall">
+      <div class="row"><span>整體完成度</span><span id="overallTxt">0 / 0</span></div>
+      <div class="bar"><i id="overallBar"></i></div>
+    </div>
+    <nav><ol id="nav"></ol></nav>
+    <div class="side-foot">
+      <button class="btn" id="saveBtn">儲存草稿</button>
+      <span id="savedAt">尚未儲存</span>
+      <div class="resume" id="resumeBox"></div>
+    </div>
+  </aside>
+  <main id="main"></main>
+</div>
+<div class="modal-bg" id="modalBg"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   後台網址：Apps Script 部署成「網頁應用程式」後，把網址貼在這裡
+   留空時為預覽模式（草稿只存在瀏覽器，送出不會寫入試算表）
+   ========================================================= */
+const API_URL = "https://script.google.com/macros/s/AKfycbwuQwof-2B14HxurOB2uk_NXlyOdTZ_K5bqKuMmMAYvAhfGG51uFwiSgWX7A7v-U7Mi/exec";
+
+/* =========================================================
+   級距與選項
+   ========================================================= */
+const AMT = ["未滿 1 萬元","1 萬～未滿 3 萬元","3 萬～未滿 5 萬元","5 萬～未滿 10 萬元","10 萬～未滿 20 萬元","20 萬～未滿 30 萬元","30 萬～未滿 50 萬元","50 萬～未滿 80 萬元","80 萬～未滿 100 萬元","100 萬～未滿 150 萬元","150 萬元以上"];
+const AMT_B = [[0,1],[1,3],[3,5],[5,10],[10,20],[20,30],[30,50],[50,80],[80,100],[100,150],[150,Infinity]];
+const DAYS = ["未滿 5 天","5～未滿 10 天","10～未滿 30 天","30～未滿 60 天","60～未滿 120 天","120～未滿 240 天","240～未滿 365 天","365～未滿 730 天","730 天以上"];
+const PERIOD = ["未滿 3 個月","3～未滿 6 個月","6 個月～未滿 1 年","1～未滿 2 年","2～未滿 3 年","3 年以上"];
+const BUDGET = ["未滿 50 萬元","50 萬～未滿 100 萬元","100 萬～未滿 200 萬元","200 萬～未滿 300 萬元","300 萬～未滿 500 萬元","500 萬～未滿 800 萬元","800 萬～未滿 1,000 萬元","1,000 萬元以上"];
+const BUDGET_B = [[0,50],[50,100],[100,200],[200,300],[300,500],[500,800],[800,1000],[1000,Infinity]];
+const MKT = ["無","未滿 10 萬元","10 萬～未滿 30 萬元","30 萬～未滿 50 萬元","50 萬～未滿 100 萬元","100 萬～未滿 300 萬元","300 萬～未滿 500 萬元","500 萬元以上"];
+const REV = ["無","未滿 10 萬元","10 萬～未滿 50 萬元","50 萬～未滿 100 萬元","100 萬～未滿 300 萬元","300 萬～未滿 1,000 萬元","1,000 萬～未滿 5,000 萬元","5,000 萬元以上","不清楚"];
+const REACH = ["未滿 100","100～未滿 500","500～未滿 1,000","1,000～未滿 5,000","5,000～未滿 1 萬","1 萬～未滿 5 萬","5 萬～未滿 10 萬","10 萬以上","不清楚"];
+const SCREENS = ["1–5 場","6–10 場","11–30 場","31–50 場","51–100 場","100 場以上","不清楚"];
+const FEST_N = ["1 個","2–3 個","4–6 個","7 個以上","不清楚"];
+const PLAT_N = ["1 個","2–3 個","4 個以上","不清楚"];
+const WEEKS = ["1 週","2–3 週","4–8 週","9 週以上","不清楚"];
+const COUNTRY_N = ["1 國","2–5 國","6–10 國","11 國以上","不清楚"];
+const SOURCES = [
+  ["自有資金","導演或製作方自己出的錢、借貸"],
+  ["私人募資","親友、個人投資者、企業贊助"],
+  ["平台募資","群眾募資平台"],
+  ["技術投資","以器材、後期服務等折抵的投資"],
+  ["公部門獎勵、輔導金、投資","含開發期以短片名義取得的經費"],
+  ["非公部門提案大會","創投、提案獎金，含開發期短片名義"],
+  ["電視台","合製、投資、預購"],
+  ["國際基金會或國際合製方","國外紀錄片基金、合製資金"],
+  ["其他",""]
+];
+const FUND_OPTS = ["自有資金","私人募資","平台募資","技術投資","公部門獎勵、輔導金、投資","非公部門提案大會","電視台","國際基金會或國際合製方"];
+const SHARERS = ["導演","製作人","製片","攝影師","剪輯","其他"];
+
+/* =========================================================
+   問卷內容：修改題目只要改這一段
+   題型：single / multi / text / short / number / matrix / alloc / selects
+        role 職能卡片 / checkmatrix 勾選表 / channels 映演管道 / softcheck 總額提醒
+   when: (A)=>布林　依其他題目答案決定是否出現
+   ========================================================= */
+const role = (code, label, covers, extra) => Object.assign({id:"r_"+code, code, type:"role", required:true, label, covers}, extra||{});
+const period = (code, label) => ({id:code, code, type:"single", required:true, label, options:PERIOD, help: code==="C2-0" ? "" : "拍攝與剪輯常交錯進行，依主要進行的期間估算即可"});
+const funding = (code) => ({id:code, code, type:"multi", required:true, label:"這個階段的經費來自哪些來源？", help:"可複選", options:FUND_OPTS, other:true});
+const yn3 = ["是","否","不清楚"];
+
+const SURVEY = {
+  title: "臺灣紀錄長片盤點問卷",
+  intro: {
+    eyebrow: "調查說明",
+    title: "臺灣紀錄長片盤點問卷（2023–2025）",
+    lead: "這份問卷是「臺灣紀錄片產業研究：以 2023–2025 年紀錄長片為例」的量化盤點，想了解近三年臺灣紀錄長片的製作經費、人力與勞動條件、發行映演，以及作品在社會、文化藝術、歷史政治與市場上的影響力。",
+    body: [
+      "本問卷由臺北市紀錄片從業人員職業工會執行。請以「一部作品」作答：完成於 2023–2025 年、片長 60 分鐘以上、製作國或地區包含臺灣的單部紀錄片。如有多部符合的作品，歡迎分別填寫。",
+      "金額與天數一律選擇最接近的級距，以稅前、整部作品累計計算；有補助結案核銷資料的話可以參考。記不清楚的題目可以選「不清楚」。填寫過程會自動儲存草稿，可以隨時離開，下次從左側目錄繼續。",
+      "為確認每份問卷的有效性，問卷會請您填寫片名與聯絡方式。所有資料僅供本研究調查與查證使用，嚴格保密、不對外公開；研究報告只呈現統計結果，不會揭露任何個別作品或個人的資料。禮券將在研究團隊確認問卷有效後寄送。"
+    ],
+    meta: [["約 40–50 分鐘","預估填答時間"],["15 個部分","可分次填寫"],["可存草稿","完成後再送出"]],
+    contact: "問卷相關問題請聯絡：<span class='ph'>[聯絡信箱]</span>"
+  },
+  sections: [
+    { id:"screen", title:"資格確認", short:"確認作品符合研究範圍",
+      intro:"先用幾個問題確認這部作品是否在本研究的範圍內。任一題不符合，問卷就會結束。",
+      questions:[
+        {id:"S0", code:"S0", type:"single", required:true, label:"研究參與同意", help:"請先閱讀問卷說明", options:["我已閱讀說明，同意參與本研究"]},
+        {id:"S1", code:"S1", type:"single", required:true, label:"這部作品的完成年份", help:"以完成母帶或首次公開放映為準", options:["2023","2024","2025","其他年份"], stopIf:["其他年份"]},
+        {id:"S2", code:"S2", type:"single", required:true, label:"片長", options:["60 分鐘以上","未滿 60 分鐘"], stopIf:["未滿 60 分鐘"]},
+        {id:"S3", code:"S3", type:"single", required:true, label:"製作國／地區是否包含臺灣", options:["是","否"], stopIf:["否"]},
+        {id:"S4", code:"S4", type:"single", required:true, label:"是否為單部紀錄片（非系列型）", options:["是","否"], stopIf:["否"]},
+        {id:"S5", code:"S5", type:"multi", required:true, label:"您在這部作品的角色", help:"可複選", options:["導演","製作人","製片","監製","發行"], other:true}
+      ]},
+    { id:"A", title:"作品基本資料", short:"關於這部作品",
+      intro:"作品的基本資料。題材會用於分析歷史及政治面向；電視台參與程度用來區分本研究關注的「非以電視臺為產製中心」作品。",
+      questions:[
+        {id:"A1", code:"A1", type:"short", required:true, label:"中文片名"},
+        {id:"A2", code:"A2", type:"short", required:false, label:"英文片名"},
+        {id:"A3", code:"A3", type:"short", required:true, label:"導演"},
+        {id:"A4", code:"A4", type:"number", required:true, label:"片長", suffix:"分鐘"},
+        {id:"A5", code:"A5", type:"short", required:true, label:"首映年月", placeholder:"例：2024/05"},
+        {id:"A6", code:"A6", type:"single", required:true, label:"首映場合", options:["國內影展","國際影展","院線","電視或 OTT"], other:true},
+        {id:"A7", code:"A7", type:"single", required:true, label:"製作國／地區", options:["臺灣獨立製作","國際合製"]},
+        {id:"A7b", code:"A7-1", type:"short", required:true, label:"合製國家", when:A=>A.A7==="國際合製"},
+        {id:"A8", code:"A8", type:"single", required:true, label:"國片認定", options:["已取得國片認定","未申請，但主創團隊 1/2 以上為本國人","未申請，主創團隊未達 1/2","不清楚"]},
+        {id:"A9", code:"A9", type:"multi", required:true, label:"題材", help:"最多選 3 項", max:3, options:["轉型正義與白色恐怖","原住民族","族群與移民","香港、兩岸與國際政治","人權與司法","社會運動與公民參與","勞動","性別與多元家庭","環境與生態","地方與社區","歷史與文化資產","藝術與人物","運動與競技","家庭與個人生命史","實驗與影像形式"], other:true},
+        {id:"A10", code:"A10", type:"single", required:true, label:"主要製作單位型態", options:["個人（無公司）","一人公司或工作室","製作公司（2 人以上）","非營利組織","學校"], other:true},
+        {id:"A10b", code:"A10-1", type:"single", required:true, label:"成立公司的主要原因", options:["為了申請補助或投資","為了接案與開立發票","為了長期經營製作"], other:true, when:A=>["一人公司或工作室","製作公司（2 人以上）"].includes(A.A10)},
+        {id:"A11", code:"A11", type:"single", required:true, label:"這是導演的第幾部長片", options:["第一部","第二部","第三部以上"]},
+        {id:"A12", code:"A12", type:"single", required:true, label:"電視台參與程度", options:["沒有電視台參與","完成後授權播出","電視台合製或投資","電視台委製（主導製作）"]},
+        {id:"A13", code:"A13", type:"single", required:true, label:"作品的主要取向", help:"A9 問的是題材，這題問的是作品類型；請選最接近的一項", options:["作者創作型","調查與議題型","人物傳記","歷史與文獻","運動與娛樂","自然與環境","實驗與影像形式"], other:true}
+      ]},
+    { id:"B", title:"製作經費與資金結構", short:"錢從哪裡來",
+      intro:"這部分問製作階段的資金：總額、來源比例，以及經費是否足夠。製作經費不含行銷與發行，行銷經費在 E 部分另外詢問。",
+      questions:[
+        {id:"B1", code:"B1", type:"single", required:true, label:"製作經費總額（不含行銷與發行）", help:"含人事、器材、差旅、後製等所有製作支出", options:BUDGET},
+        {id:"B2", code:"B2", type:"alloc", required:true, label:"製作經費的來源比例", help:"填百分比，合計需為 100%；沒有的來源填 0 或留空", items:SOURCES},
+        {id:"B3", code:"B3", type:"multi", required:true, label:"公部門資源來自哪些單位？", help:"可複選", options:["文化部影視及流行音樂產業局","國家文化藝術基金會","文化內容策進院","地方政府","公共電視"], other:true, when:A=>Number((A.B2||{})["公部門獎勵、輔導金、投資"])>0},
+        {id:"B4", code:"B4", type:"number", required:true, label:"製作經費中，來自國外的資金約佔多少？", help:"技術投資、私人募資也可能來自國外，請一併估算", suffix:"%"},
+        {id:"B5", code:"B5", type:"single", required:true, label:"實際取得的經費，相較於您認為這部作品合理所需", options:["足夠","略為不足","明顯不足","嚴重不足"]},
+        {id:"B6", code:"B6", type:"multi", required:true, label:"經費不足時，如何彌補？", help:"可複選", options:["自己貼錢或借貸","導演或核心成員減薪、不支薪","減少人力、一人身兼多職","延長製作期、邊接案邊拍","降低器材或後製規格","減少拍攝天數或場景"], other:true, when:A=>A.B5 && A.B5!=="足夠"}
+      ]},
+    { id:"C1", title:"核心團隊", short:"全程參與的核心職能",
+      intro:"接下來四個部分是製作支出。先問導演、製作人、製片等全程參與的職能，請以<b>整部作品從開發到完成的累計</b>填寫金額與天數，不必拆分階段。<br><br>每張職能卡片請依實際情況選擇：「有專人擔任」指有人以這個職能參與製作，不論是否支薪；「由其他職位兼任」指沒有專人，由團隊中其他職位的人一併負責；「無此需求」指這部作品不需要這項工作。",
+      questions:[
+        role("C1-1","導演","導演、執行導演、電視版導演",{director:true}),
+        role("C1-2","製作人","製作人、聯合製片人（主／副）"),
+        role("C1-3","製片","製片、副製片、執行製片、電視版製片"),
+        role("C1-4","製片助理","製片助理"),
+        role("C1-5","監製","監製")
+      ]},
+    { id:"C2", title:"前期田野", short:"從開始田調到正式開拍",
+      intro:"前期田野階段：先問期間，再問這個階段的職能人力，最後問人事以外的其他支出與經費來源。",
+      questions:[
+        period("C2-0","從開始田調到正式開拍，大約多久？"),
+        role("C2-1","前期研究／田調","專案前期開發"),
+        role("C2-2","逐字稿聽打（田野訪談）","田野訪談、前期資料的逐字稿"),
+        role("C2-3","企劃","企劃、策劃"),
+        {id:"C2-x", code:"C2-4", type:"selects", required:true, money:true, label:"前期其他支出", help:"人事以外的支出，稅前累計", rows:[["前期其他支出總額","交通、住宿、器材租借、餐費、資料蒐集"]], options:["無此支出",...AMT]},
+        funding("C2-5")
+      ]},
+    { id:"C3", title:"製作期", short:"拍攝階段",
+      intro:"製作期（拍攝階段）：期間、職能人力、其他支出與經費來源。",
+      questions:[
+        period("C3-0","拍攝期間大約多久？"),
+        role("C3-1","導演組","副導演、助理導演"),
+        role("C3-2","攝影師","主攝影師（A 機）、副攝影師（B 機）"),
+        role("C3-3","攝影助理","攝影助理"),
+        role("C3-4","空拍攝影","空拍機攝影師"),
+        role("C3-5","收音","現場收音、錄音"),
+        role("C3-6","燈光","燈光師、燈光助理"),
+        role("C3-7","逐字稿聽打（拍攝素材）","剪輯前的拍攝素材逐字稿"),
+        {id:"C3-x", code:"C3-8", type:"selects", required:true, money:true, label:"製作期其他支出", help:"人事以外的支出，稅前累計", rows:[["器材","攝影、收音、燈光、空拍器材的租借或購置"],["差旅","交通、住宿、餐費、國外拍攝簽證"],["其他","場地、保險、行政雜支"]], options:["無此支出",...AMT]},
+        funding("C3-9")
+      ]},
+    { id:"C4", title:"後製期", short:"剪輯到完成",
+      intro:"後製期：期間、職能人力、其他支出與經費來源。最後會把前面各項支出加總，和 B1 的製作經費總額對照。",
+      questions:[
+        period("C4-0","從開始剪輯到完成，大約多久？"),
+        role("C4-1","剪輯","粗剪剪輯師、長片版主剪輯師"),
+        role("C4-2","衍生版本剪輯","電視版、預告片、片花剪輯師"),
+        role("C4-3","編劇","編劇、共同編劇"),
+        role("C4-4","調光調色／線上套片","調光調色與線上套片（Online）"),
+        role("C4-5","混音／聲音設計","混音、音效設計"),
+        role("C4-6","配樂","作曲、配樂"),
+        role("C4-7","動畫／字卡／視覺特效","動畫、字卡設計、視覺特效"),
+        role("C4-8","字幕翻譯","中英等字幕翻譯"),
+        {id:"C4-x", code:"C4-9", type:"selects", required:true, money:true, label:"後製期其他支出", help:"人事以外的支出，稅前累計", rows:[["後期公司套裝報價","含器材的調光、混音等外包報價"],["影像與音樂授權","檔案影像、新聞畫面、既有音樂的授權費"],["儲存與設備","硬碟、剪輯設備、軟體"],["母帶與 DCP","母帶、DCP 製作與檢測"]], options:["無此支出",...AMT]},
+        funding("C4-10"),
+        {id:"C4-chk", code:"C4-11", type:"softcheck", required:false, label:"製作支出與經費總額的對照"}
+      ]},
+    { id:"E", title:"行銷、發行與映演", short:"讓作品被看見",
+      intro:"作品完成之後的行銷、發行與映演。若作品尚未進入映演階段，請依目前狀況作答。",
+      questions:[
+        {id:"E1", code:"E1", type:"single", required:true, label:"行銷與發行經費總額", help:"含宣傳、廣告、拷貝、影展報名與差旅、宣發人員", options:MKT},
+        {id:"E2", code:"E2", type:"alloc", required:true, label:"行銷經費的來源比例", help:"合計需為 100%", items:[["自有資金",""],["私人募資",""],["平台募資",""],["技術投資",""],["公部門獎勵與輔導金",""],["發行商或通路商預付",""],["其他",""]], when:A=>A.E1 && A.E1!=="無"},
+        {id:"E3", code:"E3", type:"number", required:true, label:"行銷經費中，來自國外的資金約佔多少？", suffix:"%", when:A=>A.E1 && A.E1!=="無"},
+        {id:"E4", code:"E4", type:"multi", required:true, label:"發行方式", help:"可複選", options:["自行發行","委託國內發行商","委託行銷公司","國際銷售代理","尚未發行"]},
+        {id:"E5", code:"E5", type:"single", required:true, label:"是否有規劃影響力推廣（社群放映、教育推廣、議題倡議等）？", options:["有，且有獨立預算","有，但沒有獨立預算","沒有"]},
+        {id:"E5b", code:"E5-1", type:"single", required:true, label:"影響力推廣經費約為製作經費的多少？", options:["未滿 1 成","1～3 成","3～5 成","5 成到相當於製作經費","超過製作經費","不清楚"], when:A=>A.E5 && A.E5!=="沒有"},
+        {id:"E6", code:"E6", type:"single", required:true, label:"是否有專職的影響力製作人或推廣統籌？", options:["有","由導演或製片兼任","沒有"]},
+        {id:"E7", code:"E7", type:"channels", required:true, label:"映演管道與觸及人次", help:"勾選曾經使用的管道，再選擇各管道的規模；不清楚可選「不清楚」", none:"尚未映演",
+          channels:[
+            ["院線上映",[["上映週數",WEEKS],["觀影人次",REACH]]],
+            ["電影院專場或包場",[["場次",SCREENS],["觀影人次",REACH]]],
+            ["國內影展",[["影展數",FEST_N],["觀影人次",REACH]]],
+            ["國際影展",[["影展數",FEST_N],["觀影人次",REACH]]],
+            ["電視播映",[["頻道數",PLAT_N]]],
+            ["OTT 串流平台",[["平台數",PLAT_N],["觀看次數",REACH]]],
+            ["網路免費公開",[["觀看次數",REACH]]],
+            ["教材與校園放映",[["場次",SCREENS],["觀影人次",REACH]]],
+            ["社區、NGO、藝文空間放映",[["場次",SCREENS],["觀影人次",REACH]]],
+            ["國際發行（院線、電視、平台）",[["國家數",COUNTRY_N]]]
+          ]}
+      ]},
+    { id:"F", title:"市場收益", short:"作品的收入",
+      intro:"截至填答日的各管道收益（稅前）。沒有的選「無」，不確定的選「不清楚」。",
+      questions:[
+        {id:"F1", code:"F1", type:"selects", required:true, label:"各管道收益", rows:[["戲院票房","全國總票房"],["影展公播收益","影展放映費"],["電視台購片收益","國內外電視播映授權"],["串流平台收益","平台買斷、授權或點閱分潤"],["公播版權收益","教育、社區、藝文、NGO 公播"],["DVD 與 USB 銷售","個人與家庭收藏"],["國際銷售","國外院線、電視、平台的授權收入"],["其他","周邊、出版、影像書、講座等"]], options:REV},
+        {id:"F2", code:"F2", type:"single", required:true, label:"製作方實際收入總計", help:"扣除戲院、發行商拆帳後，實際回到製作方的金額", options:REV},
+        {id:"F3", code:"F3", type:"single", required:true, label:"是否已回收成本？", options:["已回收製作與行銷成本","已回收製作成本，未回收行銷成本","部分回收","尚未回收","不清楚"]}
+      ]},
+    { id:"G", title:"影展與藝術認可", short:"影展、獎項與典藏",
+      intro:"國內外影展、獎項，以及美術館、典藏、學術上的認可。每列可複選「入選」「競賽入圍」「獲獎」。",
+      questions:[
+        {id:"G1", code:"G1", type:"checkmatrix", required:true, label:"國際影展", cols:["入選","競賽入圍","獲獎"], none:"以上皆無",
+          rows:["阿姆斯特丹國際紀錄片影展（IDFA）","哥本哈根國際紀錄片電影節（CPH:DOX）","瑞士真實國際紀錄片影展","加拿大 Hot Docs","英國雪菲爾紀錄片影展","日本山形國際紀錄片影展","美國日舞影展","紐約影展","柏林影展","坎城影展","威尼斯影展","盧卡諾影展","鹿特丹影展","多倫多影展","釜山影展"]},
+        {id:"G2", code:"G2", type:"single", required:true, label:"美國影藝學院獎最佳紀錄片", options:["無","取得報名資格","進入短名單","獲提名"]},
+        {id:"G3", code:"G3", type:"checkmatrix", required:true, label:"國內主要獎項與影展", cols:["入選","競賽入圍","獲獎"], none:"以上皆無", rows:["金馬獎","台北電影獎","台灣國際紀錄片影展（TIDF）","台灣國際女性影展","南方影展"]},
+        {id:"G4", code:"G4", type:"short", required:false, label:"其他國際影展", placeholder:"請填寫影展名稱，最多 5 個"},
+        {id:"G5", code:"G5", type:"short", required:false, label:"其他國內影展", placeholder:"請填寫影展名稱，最多 5 個"},
+        {id:"G6", code:"G6", type:"number", required:true, label:"參加過的國內影展數量", suffix:"個"},
+        {id:"G7", code:"G7", type:"number", required:true, label:"參加過的國際影展數量", suffix:"個"},
+        {id:"G8", code:"G8", type:"multi", required:true, label:"藝術與學術認可", help:"可複選", options:["於美術館、雙年展或藝術空間展出","獲國家電影及視聽文化中心典藏","獲國外典藏機構收藏（如 MoMA、BFI）","納入大學課程或學術研討會","有專書、影像書或學術論文討論","無"]}
+      ]},
+    { id:"H", title:"社會倡議", short:"作品帶來的社會改變",
+      intro:"就您所知，這部作品在社會上帶來的影響（環境議題也屬於這個部分）。選「是」的項目，可以在最後一題補充說明或提供佐證連結，方便研究團隊查證。",
+      questions:[
+        {id:"H1", code:"H1", type:"single", required:true, label:"這部作品是否有明確想推動的議題或改變？", options:["是","否"]},
+        {id:"H1b", code:"H1-1", type:"short", required:true, label:"想推動的議題", when:A=>A.H1==="是"},
+        {id:"H2", code:"H2", type:"matrix", required:true, label:"就您所知，這部作品是否曾……", cols:yn3,
+          rows:["引發主要媒體報導或評論","映後座談引發廣泛公共討論","與 NGO 或團體合作放映、推廣","形成持續運作的觀眾或議題社群","跨越族群、世代或階級差異，建立對話與理解","促成觀眾行動（募款、連署、志工、參與活動）","被列入政策討論或公聽會","被議會或立法過程引用","促成法規制定或修改","促成機構改變做法","被編入教材、教案或教育訓練"]},
+        {id:"H3", code:"H3", type:"single", required:true, label:"合作過的 NGO 或團體數量", options:["無","1–2 個","3–5 個","6–10 個","10 個以上","不清楚"]},
+        {id:"H3b", code:"H4", type:"single", required:true, label:"官方社群或平台的留言與分享規模（合計）", options:["無官方社群","未滿 100","100～500","500～1,000","1,000～5,000","5,000 以上","不清楚"]},
+        {id:"H4", code:"H5", type:"text", required:false, label:"補充說明或佐證連結"}
+      ]},
+    { id:"I", title:"歷史及政治", short:"歷史詮釋與政治敘事",
+      intro:"這部作品在歷史詮釋與政治敘事上的角色。最後一個是非題涉及受訪者與團隊安全，可選擇不回答；資料只以統計形式呈現。",
+      questions:[
+        {id:"I1", code:"I1", type:"single", required:true, label:"檔案影像使用程度", options:["未使用","少量","部分","大量（為主要敘事素材）"]},
+        {id:"I2", code:"I2", type:"matrix", required:true, label:"就您所知，這部作品是否曾……", cols:yn3,
+          rows:["揭露或記錄過去未公開的史料、證詞或影像","被紀念館、博物館、檔案或研究機構使用、典藏","被政府機關、政治人物公開引用或回應","在國際或外交場合放映（駐外館處、外國議會、國際組織等）","在國際平台或媒體上，讓臺灣的觀點被看見","引發關於歷史詮釋或政治立場的公開辯論"]},
+        {id:"I3", code:"I3", type:"single", required:false, label:"是否曾在國內外遭遇禁映、撤片、拒絕上架或政治壓力？", options:["是","否","不便回答"]},
+        {id:"I4", code:"I4", type:"text", required:false, label:"補充說明或佐證連結"}
+      ]},
+    { id:"J", title:"綜合與政策期待", short:"困難與期待",
+      intro:"最後幾題關於這部作品的整體影響力，以及您對製作環境與政策的看法。",
+      questions:[
+        {id:"J1", code:"J1", type:"multi", required:true, label:"您認為這部作品最主要的影響力在哪個面向？", help:"最多選 2 項", max:2, options:["社會倡議","文化藝術","歷史及政治","商業市場"], other:true},
+        {id:"J2", code:"J2", type:"multi", required:true, label:"製作與發行過程中，最大的困難", help:"最多選 3 項", max:3, options:["前期開發經費不足","製作經費不足","後製經費不足","缺乏行銷發行經費","找不到發行或映演管道","找不到合適的工作人員","補助申請行政負擔重","版權與授權問題","拍攝對象或題材的安全風險"], other:true},
+        {id:"J3", code:"J3", type:"multi", required:true, label:"最希望政府加強的支持", help:"最多選 3 項", max:3, options:["前期開發補助","提高製作補助金額","後製補助","發行與行銷補助","影響力推廣補助","國際影展與市場展參與","從業人員勞動保障","簡化補助行政","映演空間與管道"], other:true},
+        {id:"J4", code:"J4", type:"text", required:false, label:"其他想補充的經驗或建議"}
+      ]},
+    { id:"L", title:"填答者基本資料", short:"關於您",
+      intro:"最後幾題關於<b>填答者本人</b>，不是作品，用來描繪紀錄片工作者的整體樣貌。性別與收入題可以不填，其他題目也可以選「不便回答」。如果您填寫多部作品，每次都請照實填寫，研究團隊會在分析時合併。",
+      questions:[
+        {id:"L1", code:"L1", type:"single", required:true, label:"從事紀錄片相關工作的年資", options:["未滿 3 年","3～5 年","6～10 年","11～20 年","20 年以上"]},
+        {id:"L2", code:"L2", type:"single", required:true, label:"年齡層", options:["未滿 30 歲","30～39 歲","40～49 歲","50～59 歲","60 歲以上","不便回答"]},
+        {id:"L3", code:"L3", type:"single", required:false, label:"性別", options:["女","男","其他","不便回答"]},
+        {id:"L4", code:"L4", type:"single", required:true, label:"主要居住地區", options:["北部","中部","南部","東部","離島","海外"]},
+        {id:"L5", code:"L5", type:"single", required:true, label:"過去一年，紀錄片工作收入約佔您個人總收入的多少？", options:["未滿 2 成","2～4 成","4～6 成","6～8 成","8 成以上","不便回答"]},
+        {id:"L6", code:"L6", type:"multi", required:true, label:"紀錄片以外的收入來源", help:"可複選", options:["其他影視接案（廣告、委製、電視）","教學或講座","非影視相關工作","家人支持","無"], other:true},
+        {id:"L7", code:"L7", type:"single", required:false, label:"個人年收入", options:["未滿 30 萬元","30 萬～未滿 50 萬","50 萬～未滿 80 萬","80 萬～未滿 120 萬","120 萬元以上","不便回答"]},
+        {id:"L8", code:"L8", type:"single", required:true, label:"勞健保投保方式", options:["職業工會","自己的公司或工作室","受僱單位","其他（含依附家人）","無"]}
+      ]},
+    { id:"K", title:"聯絡資料與禮券", short:"聯絡方式",
+      intro:"最後請留下聯絡方式。研究團隊會用來確認問卷有效性（例如核對片名與填答者身分）、寄送禮券，以及在您願意時邀請您參與後續訪談。所有資料僅供本研究調查與查證使用，嚴格保密、不對外公開。",
+      questions:[
+        {id:"K1", code:"K1", type:"short", required:true, label:"聯絡人姓名"},
+        {id:"K2", code:"K2", type:"short", required:true, label:"電子郵件", placeholder:"name@example.com", pattern:"^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", patternMsg:"請填寫有效的電子郵件"},
+        {id:"K3", code:"K3", type:"short", required:false, label:"手機"},
+        {id:"K4", code:"K4", type:"single", required:true, label:"是否願意接受後續深入訪談？", options:["願意","可以再討論","不願意"]},
+        {id:"K5", code:"K5", type:"single", required:true, label:"禮券", help:"禮券於研究團隊確認問卷有效後，以電子郵件寄送；每部作品限領一份", options:["以電子郵件寄送禮券","不需要禮券"]},
+        {id:"K6", code:"K6", type:"single", required:true, label:"資料使用同意", options:["我同意主辦單位將以上資料用於本研究的調查、查證、禮券寄送與訪談聯繫，並承諾保密、不對外公開"]}
+      ]}
+  ],
+  screenout: {
+    title: "謝謝您的協助",
+    body: ["依據您的回答，這部作品不在本次研究的範圍內（2023–2025 年完成、片長 60 分鐘以上、製作國或地區包含臺灣的單部紀錄片），問卷到這裡結束。","如果您還有其他符合範圍的作品，歡迎改以該作品重新填寫。"]
+  },
+  thanks: {
+    title: "謝謝您的參與",
+    body: [
+      "您的回覆已經送出。這些資料會彙整成《臺灣紀錄片產業研究》報告，作為與公部門、產業夥伴溝通紀錄片資源與政策時的依據。",
+      "禮券將在研究團隊確認問卷有效後，以電子郵件寄送給您。若您表示願意受訪，研究團隊選擇個案時會再與您聯繫。",
+      "研究報告預計於 <span class='ph'>[公布日期]</span> 公布在 <span class='ph'>[公布管道]</span>。"
+    ]
+  }
+};
+
+/* =========================================================
+   狀態、續填碼與儲存
+   ========================================================= */
+const API_ON = !!API_URL;
+const LS_BASE = "survey-doc-industry-2027-v1";
+const urlCode = (new URLSearchParams(location.search).get("r")||"").trim();
+let code = /^[A-Za-z0-9]{6,32}$/.test(urlCode) ? urlCode : "";
+let kind = null;        // "invite" 專屬連結 / "public" 公開連結
+let invite = null;      // 專屬連結的預填資料 {film, director}
+let state = { answers:{}, savedAt:null, submitted:false, submittedAt:null };
+let view = { name:"intro", sec:null };
+let showMissing = false;
+let dirty=false, saveTimer=null, syncState=null; // syncState: "ok" | "fail" | null
+
+const lsKey = () => LS_BASE + (code ? "-"+code : "");
+function lsGet(){ try{ return JSON.parse(localStorage.getItem(lsKey())||"null"); }catch(e){ return null; } }
+function lsSet(v){ try{ localStorage.setItem(lsKey(), JSON.stringify(v)); }catch(e){} }
+
+async function api(action, data){
+  const res = await fetch(API_URL, {
+    method:"POST",
+    headers:{"Content-Type":"text/plain;charset=utf-8"},   // 用純文字送出，避免瀏覽器跨網域預檢
+    body: JSON.stringify(Object.assign({action, base: location.origin + location.pathname}, data||{}))
+  });
+  return await res.json();
+}
+
+async function initRemote(){
+  if(!API_ON || !code) return;
+  try{
+    const r = await api("load", {code});
+    if(!r.ok){ toast(r.error==="not_found" ? "找不到這條續填連結，請確認網址是否完整" : "讀取草稿失敗，先使用這台裝置的草稿"); code=""; renderResume(); return; }
+    kind = r.kind; invite = r.invite || null;
+    if(r.submitted){ state.submitted = true; view = {name:"thanks"}; }
+    else if(r.answers && (!state.savedAt || (r.savedAt||0) >= state.savedAt)){ state.answers = r.answers; state.savedAt = r.savedAt; }
+    if(invite){
+      if(!has(state.answers.A1) && invite.film) state.answers.A1 = invite.film;
+      if(!has(state.answers.A3) && invite.director) state.answers.A3 = invite.director;
+    }
+    syncState = "ok"; lsSet(state); render();
+  }catch(e){ console.warn(e); toast("暫時無法連線，先使用這台裝置的草稿"); }
+}
+
+function markDirty(){
+  dirty=true;
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>saveDraft(false), 2000);
+  updateProgress();
+}
+async function saveDraft(announce){
+  if(state.submitted) return;
+  clearTimeout(saveTimer);
+  state.savedAt = Date.now();
+  lsSet(state);
+  if(API_ON && code){
+    try{ const r = await api("save", {code, answers:state.answers, savedAt:state.savedAt}); syncState = r.ok ? "ok" : "fail";
+         if(r.error==="already_submitted"){ state.submitted=true; lsSet(state); render(); return; } }
+    catch(e){ syncState = "fail"; }
+  }
+  dirty=false;
+  updateSavedAt();
+  if(announce) toast(syncState==="fail" ? "已存在這台裝置；雲端暫時無法儲存，稍後會再試" : "草稿已儲存");
+}
+function updateSavedAt(){
+  const el=document.getElementById("savedAt");
+  document.getElementById("saveBtn").style.display = state.submitted ? "none" : "";
+  renderResume();
+  if(state.submitted){ el.textContent="問卷已送出"; return; }
+  if(!state.savedAt){ el.textContent="尚未儲存"; return; }
+  const d=new Date(state.savedAt), t=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+  el.textContent = (API_ON && code && syncState==="ok") ? "草稿已同步到雲端　"+t
+                 : (API_ON && code && syncState==="fail") ? "草稿存在這台裝置　"+t+"（雲端稍後再試）"
+                 : "草稿已存在這台裝置　"+t;
+}
+function resumeLink(){ return location.origin + location.pathname + "?r=" + code; }
+function renderResume(){
+  const box=document.getElementById("resumeBox");
+  if(!API_ON || state.submitted){ box.innerHTML=""; box.style.display="none"; return; }
+  box.style.display="";
+  box.innerHTML = code
+    ? `<p>${kind==="invite"?"這是您的專屬連結，換裝置也能接著填。":"已開啟續填連結，換裝置也能接著填。"}</p><button class="btn small" id="copyLinkBtn">複製續填連結</button>`
+    : `<p>想換裝置繼續填？留下信箱，我們會寄續填連結給您。</p><button class="btn small" id="getLinkBtn">取得續填連結</button>`;
+}
+
+/* ---- 續填連結對話框 ---- */
+function openModal(html){ document.getElementById("modal").innerHTML=html; document.getElementById("modalBg").classList.add("show"); }
+function closeModal(){ document.getElementById("modalBg").classList.remove("show"); }
+function modalAsk(){
+  openModal(`<h3>取得續填連結</h3>
+    <p>輸入電子郵件，我們會把續填連結寄給您。之後用任何裝置打開這條連結，都能接著填寫。</p>
+    <div class="field"><input type="email" id="resumeEmail" placeholder="name@example.com" value="${esc(state.answers.K2||'')}"></div>
+    <div class="err" id="resumeErr"></div>
+    <div class="actions" style="margin-top:14px"><span class="spacer"></span><button class="btn ghost" id="modalClose">取消</button><button class="btn primary" id="resumeSend">寄送連結</button></div>`);
+  setTimeout(()=>document.getElementById("resumeEmail")?.focus(),50);
+}
+function modalShow(email, mailed){
+  openModal(`<h3>續填連結已建立</h3>
+    <p>${mailed?`已寄到 <b>${esc(email)}</b>，沒收到的話請看看垃圾信匣。`:`信件暫時寄不出去，請先複製下面的連結保存。`}這條連結就是您的草稿鑰匙，請不要轉寄給他人。</p>
+    <div class="linkrow"><input type="text" id="linkField" readonly value="${esc(resumeLink())}"><button class="btn" id="copyLinkBtn">複製</button></div>
+    <div class="actions" style="margin-top:18px"><span class="spacer"></span><button class="btn primary" id="modalClose">繼續填寫</button></div>`);
+}
+async function requestLink(){
+  const email=(document.getElementById("resumeEmail").value||"").trim(), err=document.getElementById("resumeErr");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ err.textContent="請填寫有效的電子郵件"; return; }
+  const btn=document.getElementById("resumeSend"); btn.disabled=true; btn.textContent="寄送中…"; err.textContent="";
+  try{
+    state.savedAt=Date.now();
+    const r = await api("requestLink", {email, answers:state.answers, savedAt:state.savedAt});
+    if(!r.ok) throw new Error(r.error);
+    code = r.code; kind = "public"; syncState = "ok"; lsSet(state);
+    try{ history.replaceState(null, "", "?r="+code); }catch(e){}
+    updateSavedAt(); modalShow(email, r.mailed);
+  }catch(e){ console.warn(e); btn.disabled=false; btn.textContent="寄送連結"; err.textContent="暫時無法建立連結，請稍後再試"; }
+}
+async function copyLink(){
+  const link=resumeLink();
+  try{ await navigator.clipboard.writeText(link); toast("已複製續填連結"); }
+  catch(e){ const f=document.getElementById("linkField"); if(f){ f.select(); toast("請按 Ctrl＋C／⌘＋C 複製"); } else { openModal(`<h3>您的續填連結</h3><div class="linkrow"><input type="text" id="linkField" readonly value="${esc(link)}"></div><div class="actions" style="margin-top:18px"><span class="spacer"></span><button class="btn primary" id="modalClose">關閉</button></div>`); } }
+}
+
+/* =========================================================
+   完成度與計算
+   ========================================================= */
+const has = v => v!==undefined && v!==null && v!=="";
+function disqualified(){
+  return SURVEY.sections[0].questions.some(q=>q.stopIf && q.stopIf.includes(state.answers[q.id]));
+}
+function isApplicable(q){
+  if(q.when && !q.when(state.answers)) return false;
+  if(q.type==="alloc" && q.dependsOn){ const dep=state.answers[q.dependsOn]; return Array.isArray(dep) && dep.length>1; }
+  return true;
+}
+function roleDone(q){
+  const a=state.answers[q.id]||{}; const st=q.director?"self":a.status;
+  if(!st) return false;
+  if(st==="none") return true;
+  if(st==="self"){
+    if(!a.people||!a.paid) return false;
+    if(a.paid==="yes" && (!a.pricing||!has(a.amount)||!a.contract||!a.insurance)) return false;
+    return has(a.days);
+  }
+  if(st==="shared"){
+    if(!a.by||!a.by.length||!a.extra) return false;
+    if(a.extra==="yes" && !has(a.extraAmount)) return false;
+    return has(a.days);
+  }
+  return false;
+}
+function isAnswered(q){
+  const a=state.answers[q.id];
+  switch(q.type){
+    case "single": return !!a && (a!=="__other" || !!(state.answers[q.id+"_other"]||"").trim());
+    case "multi": return Array.isArray(a) && a.length>0 && (!a.includes("__other") || !!(state.answers[q.id+"_other"]||"").trim());
+    case "text": return typeof a==="string" && a.trim().length>0;
+    case "short": return typeof a==="string" && a.trim().length>0 && (!q.pattern || new RegExp(q.pattern).test(a.trim()));
+    case "number": return has(a);
+    case "matrix": return a && q.rows.every((_,i)=>a[i]!=null);
+    case "alloc": return allocSum(q)===100;
+    case "selects": return a && q.rows.every((_,i)=>has(a[i]));
+    case "role": return roleDone(q);
+    case "checkmatrix": return !!a && (a.none || Object.values(a.m||{}).some(v=>v.length));
+    case "channels": {
+      if(!a || !a.sel || !a.sel.length) return false;
+      if(a.sel.includes("__none")) return true;
+      return a.sel.every(ch=>{ const def=q.channels.find(c=>c[0]===ch); return def[1].every((_,di)=>has(((a.d||{})[ch]||{})[di])); });
+    }
+    case "softcheck": { const r=checkResult(); return r.ready && (r.ok || state.answers[q.id]==="keep"); }
+  }
+  return false;
+}
+function allocKeys(q){ return q.items ? q.items.map(i=>i[0]) : (state.answers[q.dependsOn]||[]); }
+function allocSum(q){ const a=state.answers[q.id]||{}; return allocKeys(q).reduce((s,k)=>s+(Number(a[k])||0),0); }
+function estRange(){
+  let lo=0, hi=0; const add=i=>{ lo+=AMT_B[i][0]; hi+=AMT_B[i][1]; };
+  SURVEY.sections.forEach(s=>s.questions.forEach(q=>{
+    const a=state.answers[q.id];
+    if(q.type==="role" && a){
+      const st=q.director?"self":a.status;
+      if(st==="self" && a.paid==="yes" && has(a.amount)) add(Number(a.amount));
+      if(st==="shared" && a.extra==="yes" && has(a.extraAmount)) add(Number(a.extraAmount));
+    }
+    if(q.type==="selects" && q.money && a){ q.rows.forEach((_,i)=>{ const v=a[i]; if(has(v) && Number(v)>0) add(Number(v)-1); }); }
+  }));
+  return [lo,hi];
+}
+function fmtW(v){ return (Math.round(v*10)/10).toLocaleString()+" 萬"; }
+function rangeText(r){ return r[1]===Infinity ? `${fmtW(r[0])}以上` : `${fmtW(r[0])}～${fmtW(r[1])}`; }
+function checkResult(){
+  const b1=state.answers.B1; if(!b1) return {ready:false};
+  const b=BUDGET_B[BUDGET.indexOf(b1)], r=estRange();
+  return {ready:true, ok: b[0] < r[1] && b[1] > r[0], r, b1};
+}
+function secStats(sec){
+  const qs=sec.questions.filter(isApplicable);
+  const done=qs.filter(isAnswered).length;
+  const reqMissing=qs.filter(q=>q.required && !isAnswered(q));
+  return {total:qs.length, done, reqMissing};
+}
+function overall(){
+  let t=0,d=0,m=[];
+  SURVEY.sections.forEach(s=>{const st=secStats(s); t+=st.total; d+=st.done; st.reqMissing.forEach(q=>m.push([s,q]));});
+  return {t,d,missing:m};
+}
+function qNumber(q){ return q.code; }
+
+/* =========================================================
+   側邊目錄
+   ========================================================= */
+function ringSVG(p){
+  const r=14,c=2*Math.PI*r;
+  return `<svg width="34" height="34"><circle cx="17" cy="17" r="${r}" fill="none" stroke="var(--line)" stroke-width="3"/><circle cx="17" cy="17" r="${r}" fill="none" stroke="${p>=1?'var(--ok)':'var(--accent)'}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p)}"/></svg>`;
+}
+function renderNav(){
+  const nav=document.getElementById("nav");
+  const locked=state.submitted, disq=disqualified();
+  let h=`<li><button data-go="intro" class="${view.name==='intro'?'active':''}">
+      <div class="ring done"><svg width="34" height="34"><circle cx="17" cy="17" r="14" fill="none" stroke="var(--line)" stroke-width="3"/></svg><span>i</span></div>
+      <div class="navtxt"><b>問卷說明</b><small>開始之前</small></div></button></li>`;
+  SURVEY.sections.forEach((s,i)=>{
+    const st=secStats(s); const p=(st.done>0 && st.reqMissing.length===0)?1:(st.total?st.done/st.total:0);
+    const active=(view.sec===s.id && (view.name==="section"||view.name==="secIntro"));
+    const dis = locked || (disq && i>0);
+    h+=`<li><button data-go="secIntro" data-sec="${s.id}" class="${active?'active':''}" ${dis?'disabled':''}>
+      <div class="ring ${p>=1?'done':''}">${ringSVG(p)}<span>${p>=1?'✓':(i===0?'S':s.id)}</span></div>
+      <div class="navtxt"><b>${s.title}</b><small>${st.done} / ${st.total} 題</small></div></button>`;
+    if(active && view.name==="section"){
+      h+=`<div class="sub">`+s.questions.filter(isApplicable).map(q=>`<button data-jump="${q.id}"><span class="dot ${isAnswered(q)?'on':''}"></span>${qNumber(q)} ${q.label.length>12?q.label.slice(0,12)+'…':q.label}</button>`).join("")+`</div>`;
+    }
+    h+=`</li>`;
+  });
+  const o=overall();
+  h+=`<li><button data-go="review" class="${view.name==='review'?'active':''}" ${locked||disq?'disabled':''}>
+      <div class="ring ${o.missing.length===0?'done':''}">${ringSVG(o.missing.length===0?1:0)}<span>${o.missing.length===0?'✓':'✎'}</span></div>
+      <div class="navtxt"><b>確認與送出</b><small>${o.missing.length?`尚有 ${o.missing.length} 題必填`:'可以送出'}</small></div></button></li>`;
+  if(locked){
+    h+=`<li><button data-go="thanks" class="${view.name==='thanks'?'active':''}"><div class="ring done">${ringSVG(1)}<span>✓</span></div><div class="navtxt"><b>感謝頁</b><small>已送出</small></div></button></li>`;
+  }
+  nav.innerHTML=h;
+}
+function updateProgress(){
+  const o=overall(); const p=o.t?Math.round(o.d/o.t*100):0;
+  document.getElementById("overallTxt").textContent=`${o.d} / ${o.t}　${p}%`;
+  document.getElementById("overallBar").style.width=p+"%";
+  document.getElementById("mobBar").style.width=p+"%";
+  document.getElementById("mobPct").textContent=p+"%";
+  renderNav();
+  if(view.name==="section"){
+    const sec=SURVEY.sections.find(s=>s.id===view.sec);
+    sec.questions.forEach(q=>{ const el=document.getElementById("q-"+q.id); if(el) el.classList.toggle("missing", showMissing && q.required && isApplicable(q) && !isAnswered(q)); });
+  }
+}
+
+/* =========================================================
+   各頁面
+   ========================================================= */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function pageIntro(){
+  const I=SURVEY.intro; const started=!!state.savedAt;
+  return `<div class="eyebrow">${I.eyebrow}</div><h1>${I.title}</h1>
+  ${invite && invite.film ? `<p class="lead" style="color:var(--accent)">這是為《${esc(invite.film)}》準備的專屬填答連結。</p>`:""}
+  <p class="lead">${I.lead}</p>
+  <div class="meta">${I.meta.map(m=>`<div><b>${m[0]}</b><small>${m[1]}</small></div>`).join("")}</div>
+  <div class="card prose">${I.body.map(p=>`<p>${p}</p>`).join("")}<p style="color:var(--ink3);font-size:14px;margin:0">${I.contact}</p></div>
+  ${modeNote()}
+  <div class="actions">${state.submitted
+      ? `<button class="btn primary" data-go="thanks">查看感謝頁</button>`
+      : `<button class="btn primary" data-go="secIntro" data-sec="${firstUnfinished()}">${started?'繼續填寫':'開始填寫'}</button>`}</div>`;
+}
+function modeNote(){
+  if(!API_ON) return `<div class="notice">預覽模式：尚未連接後台，草稿只存在這台裝置，送出的答案不會被記錄。</div>`;
+  if(code) return `<div class="notice">草稿會自動儲存到雲端，用同一條連結就能在任何裝置接著填寫。</div>`;
+  return `<div class="notice">草稿會自動儲存在這台裝置的瀏覽器。想換裝置繼續填，可以從左側「取得續填連結」。</div>`;
+}
+function firstUnfinished(){
+  if(disqualified()) return SURVEY.sections[0].id;
+  const s=SURVEY.sections.find(s=>{const st=secStats(s); return st.done<st.total;});
+  return (s||SURVEY.sections[0]).id;
+}
+function pageSecIntro(sec){
+  const i=SURVEY.sections.indexOf(sec); const st=secStats(sec);
+  return `<div class="eyebrow">第 ${i+1} 部分　/　共 ${SURVEY.sections.length} 部分</div><h1>${sec.title}</h1>
+  <div class="card prose"><p style="margin:0">${sec.intro}</p></div>
+  <p style="color:var(--ink3);font-size:14px;margin-top:18px">本部分共 ${st.total} 題${st.done?`，已完成 ${st.done} 題`:''}。</p>
+  <div class="actions">
+    <button class="btn ghost" data-go="${i===0?'intro':'section'}" data-sec="${i===0?'':SURVEY.sections[i-1].id}">← 上一步</button>
+    <span class="spacer"></span>
+    <button class="btn primary" data-go="section" data-sec="${sec.id}">${st.done?'繼續作答':'開始作答'} →</button>
+  </div>`;
+}
+function pageSection(sec){
+  const i=SURVEY.sections.indexOf(sec); const next=SURVEY.sections[i+1];
+  const disq = i===0 && disqualified();
+  return `<div class="eyebrow">第 ${i+1} 部分　${sec.title}</div><h1 style="font-size:26px">${sec.short}</h1>
+  ${sec.questions.filter(isApplicable).map(renderQ).join("")}
+  ${disq?`<div class="notice stop">依據您的回答，這部作品不在本次研究範圍內。若選錯了，可以修改上面的答案。</div>`:""}
+  <div class="actions">
+    <button class="btn ghost" data-go="secIntro" data-sec="${sec.id}">← 本部分說明</button>
+    <span class="spacer"></span>
+    ${disq?`<button class="btn primary" data-go="screenout">結束填答</button>`:`
+    <button class="btn" id="saveInline">儲存草稿</button>
+    ${next?`<button class="btn primary" data-go="secIntro" data-sec="${next.id}">下一部分：${next.title} →</button>`
+          :`<button class="btn primary" data-go="review">確認並送出 →</button>`}`}
+  </div>`;
+}
+function chip(attrs, label, sel, sub){ return `<button type="button" class="chip ${sel?'sel':''}" ${attrs}>${label}${sub?`<small>${sub}</small>`:''}</button>`; }
+function optSelect(attrs, options, val, ph){ return `<select ${attrs}><option value="">${ph||'請選擇級距'}</option>${options.map((o,i)=>`<option value="${i}" ${String(val)===String(i)?'selected':''}>${esc(o)}</option>`).join("")}</select>`; }
+
+function renderRole(q){
+  const a=state.answers[q.id]||{}; const st=q.director?"self":a.status; const id=q.id;
+  const c=(f,v,l,sub)=>chip(`data-role="${id}" data-f="${f}" data-v="${v}"`, l, a[f]===v, sub);
+  const multi = a.people && a.people!=="1" ? `<small>　多人時依多數擔任者的情況填答</small>` : "";
+  let h=`<p class="covers">包含：${esc(q.covers)}</p>`;
+  if(!q.director){
+    h+=`<div class="sublbl">這部作品的「${esc(q.label)}」工作，屬於哪種情況？</div><div class="chips">${c("status","self","有專人擔任")}${c("status","shared","由其他職位兼任")}${c("status","none","無此需求")}</div>`;
+  }
+  if(st==="self"){
+    h+=`<div class="branch">
+      <div class="sublbl">1. 擔任人數</div><div class="chips">${c("people","1","1 人")}${c("people","2","2 人")}${c("people","3","3 人以上")}</div>
+      <div class="sublbl">2. 是否支薪</div><div class="chips">${c("paid","yes","是")}${c("paid","no","否")}</div>`;
+    if(a.paid==="yes"){
+      h+=`<div class="sublbl">3. 計價方式</div><div class="chips">${c("pricing","day","按日")}${c("pricing","piece","按件（整包）")}${c("pricing","month","按月")}</div>
+      <div class="sublbl">4. 實際支付總額 <small>所有擔任者合計，稅前</small></div><div style="margin-top:6px">${optSelect(`data-rolesel="${id}" data-f="amount"`, AMT, a.amount)}</div>
+      <div class="sublbl">5. 是否簽訂書面合約${multi}</div><div class="chips">${c("contract","written","有書面合約")}${c("contract","oral","僅口頭約定")}${c("contract","nothing","沒有約定")}</div>
+      <div class="sublbl">6. 勞健保投保情形${multi}</div><div class="chips">${c("insurance","producer","由製作方投保")}${c("insurance","self","由本人自行透過職業工會或其他單位投保")}${c("insurance","none","沒有投保")}${c("insurance","unknown","不清楚")}</div>`;
+    }
+    if(a.paid){
+      h+=`<div class="sublbl">7. 累計投入工作天數 <small>所有擔任者合計，約略估計即可</small></div><div style="margin-top:6px">${optSelect(`data-rolesel="${id}" data-f="days"`, DAYS, a.days)}</div>`;
+    }
+    h+=`</div>`;
+  }
+  if(st==="shared"){
+    const by=a.by||[];
+    h+=`<div class="branch">
+      <div class="sublbl">1. 由哪個職位兼任 <small>可複選</small></div>
+      <div class="chips">${SHARERS.filter(s=>s!==q.label).map(s=>chip(`data-roleby="${id}" data-v="${s}"`, s, by.includes(s))).join("")}</div>
+      ${by.includes("其他")?`<div style="margin-top:8px"><input type="text" data-roletext="${id}" data-f="byOther" placeholder="請填寫職位" value="${esc(a.byOther||"")}"></div>`:""}
+      <div class="sublbl">2. 兼任這項工作是否另外支付費用</div><div class="chips">${c("extra","no","沒有，含在原職位酬勞內")}${c("extra","yes","有，另外支付")}</div>
+      ${a.extra==="yes"?`<div class="sublbl">3. 另外支付總額</div><div style="margin-top:6px">${optSelect(`data-rolesel="${id}" data-f="extraAmount"`, AMT, a.extraAmount)}</div>`:""}
+      ${a.extra?`<div class="sublbl">${a.extra==="yes"?4:3}. 花在這項工作的累計天數</div><div style="margin-top:6px">${optSelect(`data-rolesel="${id}" data-f="days"`, DAYS, a.days)}</div>`:""}
+    </div>`;
+  }
+  return h;
+}
+
+function renderQ(q){
+  const a=state.answers[q.id]; const n=qNumber(q);
+  let body="";
+  if(q.type==="single"||q.type==="multi"){
+    const multi=q.type==="multi"; const arr=multi?(a||[]):[a];
+    const opts=[...q.options.map(o=>[o,o])]; if(q.other) opts.push(["__other","其他"]);
+    body=`<div class="opts">`+opts.map(([v,l])=>{
+      const sel=arr.includes(v);
+      return `<label class="opt ${sel?'sel':''}"><input type="${multi?'checkbox':'radio'}" name="${q.id}" value="${esc(v)}" ${sel?'checked':''} data-q="${q.id}"><span>${esc(l)}</span></label>`
+        +(v==="__other"&&sel?`<div class="other-in"><input type="text" placeholder="請說明" data-other="${q.id}" value="${esc(state.answers[q.id+'_other']||'')}"></div>`:"");
+    }).join("")+`</div>`;
+  }else if(q.type==="text"){
+    body=`<textarea data-q="${q.id}" placeholder="選填，可自由書寫">${esc(a||"")}</textarea>`;
+  }else if(q.type==="short"){
+    body=`<div class="shortin"><input type="text" data-short="${q.id}" placeholder="${esc(q.placeholder||'')}" value="${esc(a||'')}"></div>`;
+  }else if(q.type==="number"){
+    body=`<div class="numin"><input type="number" min="0" inputmode="numeric" data-num="${q.id}" value="${esc(a??'')}"><span>${q.suffix||''}</span></div>`;
+  }else if(q.type==="matrix"){
+    const m=a||{};
+    body=`<table class="matrix"><tr><th></th>${q.cols.map(c=>`<th>${c}</th>`).join("")}</tr>`+
+      q.rows.map((r,ri)=>`<tr><td>${r}</td>${q.cols.map((_,ci)=>`<td><input type="radio" name="${q.id}_${ri}" ${m[ri]===ci?'checked':''} data-mx="${q.id}" data-r="${ri}" data-c="${ci}" aria-label="${r} ${q.cols[ci]}"></td>`).join("")}</tr>`).join("")+`</table>`;
+  }else if(q.type==="checkmatrix"){
+    const v=a||{m:{}}; const m=v.m||{};
+    body=`<table class="matrix"><tr><th></th>${q.cols.map(c=>`<th>${c}</th>`).join("")}</tr>`+
+      q.rows.map((r,ri)=>`<tr><td>${r}</td>${q.cols.map((_,ci)=>`<td><input type="checkbox" ${(m[ri]||[]).includes(ci)?'checked':''} ${v.none?'disabled':''} data-cm="${q.id}" data-r="${ri}" data-c="${ci}" aria-label="${r} ${q.cols[ci]}"></td>`).join("")}</tr>`).join("")+`</table>
+      <label class="check"><input type="checkbox" data-cmnone="${q.id}" ${v.none?'checked':''}><span>${q.none}</span></label>`;
+  }else if(q.type==="alloc"){
+    const keys=allocKeys(q);
+    if(!q.items && keys.length<2){
+      body=`<p class="empty-dep">${keys.length===1?'上題只選了一項，本題可略過。':'請先回答上一題。'}</p>`;
+    }else{
+      const v=a||{}; const sum=allocSum(q);
+      const labels = q.items ? q.items : keys.map(k=>[k,""]);
+      body=`<div class="alloc">`+labels.map(([k,sub])=>`<div class="r"><label>${esc(k)}${sub?`<small>${esc(sub)}</small>`:''}</label><div class="num"><input type="number" min="0" max="100" inputmode="numeric" data-alloc="${q.id}" data-k="${esc(k)}" value="${v[k]??''}"><span>%</span></div></div>`).join("")
+        +`<div class="sum ${sum===100?'good':(sum>100?'bad':'')}" id="sum-${q.id}">合計 ${sum}%</div></div>`;
+    }
+  }else if(q.type==="selects"){
+    const v=a||{};
+    body=`<div class="rowsel">`+q.rows.map(([l,sub],ri)=>`<div class="r"><label>${esc(l)}${sub?`<small>${esc(sub)}</small>`:''}</label>${optSelect(`data-sel="${q.id}" data-r="${ri}"`, q.options, v[ri], '請選擇')}</div>`).join("")+`</div>`;
+  }else if(q.type==="role"){
+    body=renderRole(q);
+  }else if(q.type==="channels"){
+    const v=a||{sel:[],d:{}}; const sel=v.sel||[];
+    const none = sel.includes("__none");
+    body=`<div class="opts">`+q.channels.map(([ch,dets])=>{
+      const on=sel.includes(ch);
+      return `<label class="opt ${on?'sel':''}"><input type="checkbox" data-ch="${q.id}" value="${esc(ch)}" ${on?'checked':''} ${none?'disabled':''}><span>${esc(ch)}</span></label>`+
+        (on?`<div class="chdet">${dets.map(([dl,dopts],di)=>`<div><label>${dl}</label>${optSelect(`data-chd="${q.id}" data-ch-name="${esc(ch)}" data-di="${di}"`, dopts, ((v.d||{})[ch]||{})[di], '請選擇')}</div>`).join("")}</div>`:"");
+    }).join("")+`<label class="opt ${none?'sel':''}"><input type="checkbox" data-ch="${q.id}" value="__none" ${none?'checked':''}><span>${q.none}</span></label></div>`;
+  }else if(q.type==="softcheck"){
+    const r=checkResult();
+    if(!r.ready) body=`<div class="softbox wait">請先回答 B1「製作經費總額」，這裡會自動對照。</div>`;
+    else if(r.ok) body=`<div class="softbox ok">依您前面的填答，各項支出加總約落在 <b>${rangeText(r.r)}元</b>，和 B1「${r.b1}」一致。</div>`;
+    else body=`<div class="softbox bad">依您前面的填答，各項支出加總約落在 <b>${rangeText(r.r)}元</b>，和 B1 的製作經費總額「${r.b1}」不太一致。
+      ${a==="keep"?`<div style="margin-top:8px">您已確認 B1 的總額正確，維持原答案。</div>`:
+      `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" data-go="section" data-sec="C1">回頭修改支出</button><button class="btn" data-go="section" data-sec="B">修改 B1</button><button class="btn primary" data-keep="${q.id}">總額正確，維持</button></div>`}</div>`;
+  }
+  return `<div class="q ${q.type==='role'?'role':''} ${showMissing && q.required && !isAnswered(q)?'missing':''}" id="q-${q.id}">
+    <h3><span class="no">${n}</span>${q.label}${q.required?'<span class="req">必填</span>':''}</h3>
+    ${q.help?`<p class="help">${q.help}</p>`:""}${body}</div>`;
+}
+function pageReview(){
+  const o=overall();
+  return `<div class="eyebrow">最後一步</div><h1>確認與送出</h1>
+  <p class="lead">請確認各部分都已完成。送出後就無法再修改答案。</p>
+  <div class="card"><ul class="review-list">${SURVEY.sections.map(s=>{const st=secStats(s);
+    return `<li><span><b style="font-weight:500">${s.title}</b><br><small style="color:var(--ink3)">已答 ${st.done} / ${st.total} 題</small></span>
+      <span style="display:flex;gap:10px;align-items:center">${st.reqMissing.length?`<span class="tag no">缺 ${st.reqMissing.length} 題必填</span>`:`<span class="tag ok">完成</span>`}
+      <button class="btn" data-go="section" data-sec="${s.id}">檢視</button></span></li>`;}).join("")}</ul>
+    ${o.missing.length?`<ul class="missing-list">${o.missing.map(([s,q])=>`<li><a data-gofix="${s.id}" data-q="${q.id}">${qNumber(q)}　${q.label}</a></li>`).join("")}</ul>`:""}
+  </div>
+  ${modeNote()}
+  <div class="actions"><button class="btn ghost" data-go="section" data-sec="${SURVEY.sections.at(-1).id}">← 返回修改</button><span class="spacer"></span>
+    <button class="btn" id="saveInline">儲存草稿</button>
+    <button class="btn primary" id="submitBtn" ${o.missing.length?'disabled':''}>送出問卷</button></div>`;
+}
+function pageScreenout(){
+  const T=SURVEY.screenout;
+  return `<div class="eyebrow">問卷結束</div><h1>${T.title}</h1>
+  <div class="card prose">${T.body.map(p=>`<p>${p}</p>`).join("")}</div>
+  <div class="actions"><button class="btn ghost" data-go="section" data-sec="screen">← 回到資格確認</button></div>`;
+}
+function pageThanks(){
+  const T=SURVEY.thanks;
+  return `<div class="eyebrow">已送出</div><h1>${T.title}</h1>
+  <div class="card prose">${T.body.map(p=>`<p>${p}</p>`).join("")}</div>`;
+}
+
+/* =========================================================
+   渲染與事件
+   ========================================================= */
+function render(){
+  document.getElementById("brandTitle").textContent=SURVEY.title;
+  const main=document.getElementById("main");
+  const sec=SURVEY.sections.find(s=>s.id===view.sec);
+  if(state.submitted && !["thanks","intro"].includes(view.name)) view={name:"thanks"};
+  main.innerHTML =
+    view.name==="intro"?pageIntro():
+    view.name==="secIntro"?pageSecIntro(sec):
+    view.name==="section"?pageSection(sec):
+    view.name==="review"?pageReview():
+    view.name==="screenout"?pageScreenout():
+    view.name==="thanks"?pageThanks():"";
+  updateProgress(); updateSavedAt();
+}
+function rerenderSection(){ if(view.name==="section") { document.getElementById("main").innerHTML=pageSection(SURVEY.sections.find(s=>s.id===view.sec)); } updateProgress(); }
+function go(name, sec){
+  if(name==="review") showMissing=true;
+  view={name, sec:sec||null};
+  render(); window.scrollTo({top:0});
+  closeMenu();
+}
+function toast(t){ const el=document.getElementById("toast"); el.textContent=t; el.classList.add("show"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("show"),2200); }
+function findQ(id){ for(const s of SURVEY.sections) for(const q of s.questions) if(q.id===id) return q; }
+
+document.addEventListener("click", e=>{
+  const g=e.target.closest("[data-go]");
+  if(g && !g.disabled){ go(g.dataset.go, g.dataset.sec); return; }
+  const j=e.target.closest("[data-jump]");
+  if(j){ document.getElementById("q-"+j.dataset.jump)?.scrollIntoView({behavior:"smooth"}); closeMenu(); return; }
+  const f=e.target.closest("[data-gofix]");
+  if(f){ go("section", f.dataset.gofix); setTimeout(()=>document.getElementById("q-"+f.dataset.q)?.scrollIntoView({behavior:"smooth"}),50); return; }
+  const r=e.target.closest("[data-role]");
+  if(r){
+    const id=r.dataset.role, fld=r.dataset.f, v=r.dataset.v;
+    let a=state.answers[id]||{};
+    if(fld==="status"){ a={status:v}; }
+    else { a[fld]=v; if(fld==="paid"&&v==="no"){ delete a.pricing; delete a.amount; delete a.contract; delete a.insurance; } if(fld==="extra"&&v==="no") delete a.extraAmount; }
+    state.answers[id]=a; markDirty(); rerenderSection(); return;
+  }
+  const rb=e.target.closest("[data-roleby]");
+  if(rb){
+    const id=rb.dataset.roleby; const a=state.answers[id]||{}; const arr=a.by||[]; const v=rb.dataset.v;
+    a.by = arr.includes(v)?arr.filter(x=>x!==v):[...arr,v]; state.answers[id]=a; markDirty(); rerenderSection(); return;
+  }
+  const k=e.target.closest("[data-keep]");
+  if(k){ state.answers[k.dataset.keep]="keep"; markDirty(); rerenderSection(); return; }
+  const id=e.target.id;
+  if(id==="saveBtn"||id==="saveInline"){ saveDraft(true); return; }
+  if(id==="submitBtn"){ submit(); return; }
+  if(id==="menuBtn"){ openMenu(); return; }
+  if(id==="getLinkBtn"){ closeMenu(); modalAsk(); return; }
+  if(id==="resumeSend"){ requestLink(); return; }
+  if(id==="copyLinkBtn"){ copyLink(); return; }
+  if(id==="modalClose"||id==="modalBg"){ closeModal(); return; }
+  if(e.target.classList.contains("scrim")){ closeMenu(); return; }
+});
+document.addEventListener("keydown", e=>{
+  if(e.key==="Escape") closeModal();
+  if(e.key==="Enter" && e.target.id==="resumeEmail"){ e.preventDefault(); requestLink(); }
+});
+document.addEventListener("change", e=>{
+  const t=e.target;
+  if(t.dataset.q && (t.type==="radio"||t.type==="checkbox")){
+    const q=findQ(t.dataset.q);
+    if(t.type==="radio"){ state.answers[q.id]=t.value; }
+    else{
+      let arr=state.answers[q.id]||[];
+      if(t.checked){
+        if(q.max && arr.length>=q.max){ t.checked=false; toast(`最多選 ${q.max} 項`); return; }
+        arr=[...arr,t.value];
+      } else arr=arr.filter(x=>x!==t.value);
+      const order=[...q.options,"__other"]; arr.sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+      state.answers[q.id]=arr;
+    }
+    markDirty(); rerenderSection(); return;
+  }
+  if(t.dataset.mx){ const m=state.answers[t.dataset.mx]||{}; m[t.dataset.r]=Number(t.dataset.c); state.answers[t.dataset.mx]=m; markDirty(); return; }
+  if(t.dataset.cm){
+    const v=state.answers[t.dataset.cm]||{m:{}}; v.m=v.m||{}; const arr=v.m[t.dataset.r]||[]; const c=Number(t.dataset.c);
+    v.m[t.dataset.r]= t.checked ? [...arr,c] : arr.filter(x=>x!==c); state.answers[t.dataset.cm]=v; markDirty(); return;
+  }
+  if(t.dataset.cmnone){ const v=state.answers[t.dataset.cmnone]||{m:{}}; v.none=t.checked; if(t.checked) v.m={}; state.answers[t.dataset.cmnone]=v; markDirty(); rerenderSection(); return; }
+  if(t.dataset.rolesel){ const a=state.answers[t.dataset.rolesel]||{}; a[t.dataset.f]=t.value; state.answers[t.dataset.rolesel]=a; markDirty(); rerenderSection(); return; }
+  if(t.dataset.sel){ const v=state.answers[t.dataset.sel]||{}; v[t.dataset.r]=t.value; state.answers[t.dataset.sel]=v; markDirty(); rerenderSection(); return; }
+  if(t.dataset.ch){
+    const v=state.answers[t.dataset.ch]||{sel:[],d:{}}; let sel=v.sel||[];
+    if(t.value==="__none"){ sel = t.checked?["__none"]:[]; v.d={}; }
+    else sel = t.checked?[...sel,t.value]:sel.filter(x=>x!==t.value);
+    v.sel=sel; state.answers[t.dataset.ch]=v; markDirty(); rerenderSection(); return;
+  }
+  if(t.dataset.chd){
+    const v=state.answers[t.dataset.chd]||{sel:[],d:{}}; v.d=v.d||{}; const ch=t.dataset.chName; v.d[ch]=v.d[ch]||{}; v.d[ch][t.dataset.di]=t.value;
+    state.answers[t.dataset.chd]=v; markDirty(); return;
+  }
+});
+document.addEventListener("input", e=>{
+  const t=e.target;
+  if(t.dataset.other){ state.answers[t.dataset.other+"_other"]=t.value; markDirty(); }
+  if(t.tagName==="TEXTAREA" && t.dataset.q){ state.answers[t.dataset.q]=t.value; markDirty(); }
+  if(t.dataset.short){ state.answers[t.dataset.short]=t.value; markDirty(); }
+  if(t.dataset.num){ state.answers[t.dataset.num]=t.value; markDirty(); }
+  if(t.dataset.roletext){ const a=state.answers[t.dataset.roletext]||{}; a[t.dataset.f]=t.value; state.answers[t.dataset.roletext]=a; markDirty(); }
+  if(t.dataset.alloc){
+    const q=findQ(t.dataset.alloc); const v=state.answers[q.id]||{};
+    v[t.dataset.k]=t.value===""?"":Math.max(0,Math.min(100,Number(t.value)));
+    state.answers[q.id]=v;
+    const sum=allocSum(q); const el=document.getElementById("sum-"+q.id);
+    el.textContent=`合計 ${sum}%`; el.className="sum "+(sum===100?"good":(sum>100?"bad":""));
+    markDirty();
+  }
+});
+function visSig(){ const sec=SURVEY.sections.find(s=>s.id===view.sec); return sec ? sec.questions.filter(isApplicable).map(q=>q.id).join(",") : ""; }
+let lastSig="";
+document.addEventListener("focusin", e=>{ if(e.target.dataset && e.target.dataset.alloc) lastSig=visSig(); });
+document.addEventListener("focusout", e=>{
+  // 比例輸入完成後，若有題目因此出現或隱藏（如 B3），才重新整理
+  const t=e.target;
+  if(t.dataset && t.dataset.alloc && visSig()!==lastSig) setTimeout(rerenderSection, 0);
+});
+
+/* =========================================================
+   送出到 Google 試算表（Apps Script）
+   每題一欄；複選以「；」分隔，方便後台統計
+   ========================================================= */
+const SEP = "；";
+function buildFlat(payload){
+  const A=payload.answers, out={}, NA="（不適用）";
+  out["送出時間"]=new Date(payload.submittedAt).toLocaleString("zh-TW",{hour12:false});
+  const val=(q,v)=>v==="__other" ? "其他："+(A[q.id+"_other"]||"") : v;
+  const ST={self:"有專人擔任",shared:"由其他職位兼任",none:"無此需求"};
+  const PEOPLE={"1":"1 人","2":"2 人","3":"3 人以上"};
+  const PAID={yes:"是",no:"否"};
+  const PRICE={day:"按日",piece:"按件（整包）",month:"按月"};
+  const CON={written:"有書面合約",oral:"僅口頭約定",nothing:"沒有約定"};
+  const INS={producer:"由製作方投保",self:"由本人自行投保",none:"沒有投保",unknown:"不清楚"};
+  const EXTRA={yes:"有，另外支付",no:"沒有，含在原職位酬勞內"};
+  const lv=(arr,i)=>has(i) ? arr[Number(i)] : "";
+  SURVEY.sections.forEach(s=>s.questions.forEach(q=>{
+    const on=isApplicable(q), a=A[q.id], base=`${q.code} ${q.label}`;
+    const put=(k,v)=>{ out[k] = on ? (v??"") : NA; };
+    switch(q.type){
+      case "single": put(base, a ? val(q,a) : ""); break;
+      case "multi": put(base, Array.isArray(a) ? a.map(v=>val(q,v)).join(SEP) : ""); break;
+      case "text": case "short": case "number": put(base, a??""); break;
+      case "matrix": q.rows.forEach((r,i)=>put(`${q.code}-${i+1} ${r}`, a && a[i]!=null ? q.cols[a[i]] : "")); break;
+      case "checkmatrix": q.rows.forEach((r,i)=>put(`${q.code}-${i+1} ${r}`, a && a.none ? q.none : ((a && a.m && a.m[i])||[]).slice().sort().map(c=>q.cols[c]).join(SEP))); break;
+      case "alloc": allocKeys(q).forEach(k=>put(`${q.code} ${k}（%）`, a && has(a[k]) ? a[k] : (a ? 0 : ""))); break;   // 未填視為 0%
+      case "selects": q.rows.forEach(([r],i)=>put(`${q.code} ${r}`, a && has(a[i]) ? q.options[Number(a[i])] : "")); break;
+      case "channels": {
+        const sel=(a && a.sel)||[], d=(a && a.d)||{};
+        q.channels.forEach(([ch,dets])=>{
+          put(`${q.code} ${ch}`, sel.includes("__none") ? q.none : (sel.includes(ch) ? "是" : ""));
+          dets.forEach(([dl,dopts],di)=>{ const v=(d[ch]||{})[di]; put(`${q.code} ${ch}－${dl}`, sel.includes(ch) && has(v) ? dopts[Number(v)] : ""); });
+        });
+        break;
+      }
+      case "role": {
+        const r=a||{}, st=q.director ? "self" : r.status, k=f=>`${q.code} ${q.label}｜${f}`;
+        const self=st==="self", paid=self && r.paid==="yes", sh=st==="shared";
+        put(k("狀態"), ST[st]||"");
+        put(k("人數"), self ? (PEOPLE[r.people]||"") : "");
+        put(k("支薪"), self ? (PAID[r.paid]||"") : "");
+        put(k("計價"), paid ? (PRICE[r.pricing]||"") : "");
+        put(k("支付總額"), paid ? lv(AMT,r.amount) : "");
+        put(k("合約"), paid ? (CON[r.contract]||"") : "");
+        put(k("勞健保"), paid ? (INS[r.insurance]||"") : "");
+        put(k("兼任者"), sh ? (r.by||[]).map(b=>b==="其他" ? "其他："+(r.byOther||"") : b).join(SEP) : "");
+        put(k("另外支付"), sh ? (EXTRA[r.extra]||"") : "");
+        put(k("另付金額"), sh && r.extra==="yes" ? lv(AMT,r.extraAmount) : "");
+        put(k("工作天數"), st && st!=="none" ? lv(DAYS,r.days) : "");
+        break;
+      }
+      case "softcheck": {
+        const c=payload.check||{};
+        put(`${q.code} 支出推算範圍`, c.range||"");
+        put(`${q.code} 與 B1 比對`, c.mismatch==null ? "" : (c.mismatch ? (A[q.id]==="keep" ? "不一致（填答者確認 B1 正確）" : "不一致") : "一致"));
+        break;
+      }
+    }
+  }));
+  return out;
+}
+// 告訴後台哪些欄位是數字題、哪些是文字題，統計時分開處理
+function colTypes(flat){
+  const t={};
+  SURVEY.sections.forEach(s=>s.questions.forEach(q=>{
+    if(q.type==="number") t[`${q.code} ${q.label}`]="num";
+    if(q.type==="alloc") allocKeys(q).forEach(k=>t[`${q.code} ${k}（%）`]="num");
+    if(q.type==="text"||q.type==="short") t[`${q.code} ${q.label}`]="text";
+  }));
+  Object.keys(t).forEach(k=>{ if(!(k in flat)) delete t[k]; });
+  return t;
+}
+async function submit(){
+  const o=overall(); if(o.missing.length) return;
+  const btn=document.getElementById("submitBtn"); btn.disabled=true; btn.textContent="送出中…";
+  const r=checkResult();
+  const payload={answers:state.answers, submittedAt:Date.now(), check:{range:r.ready?rangeText(r.r):null, mismatch:r.ready?!r.ok:null}};
+  const flat=buildFlat(payload);
+  if(API_ON){
+    try{
+      const res = await api("submit", {code, flat, colTypes:colTypes(flat)});
+      if(!res.ok && res.error!=="already_submitted") throw new Error(res.error);
+    }catch(e){ console.warn(e); btn.disabled=false; btn.textContent="送出問卷"; toast("送出失敗，請檢查網路後再試一次"); return; }
+  }else{
+    console.log("預覽模式，未送出：", flat);
+    toast("預覽模式：答案沒有寫入試算表");
+  }
+  state.submitted=true; state.submittedAt=payload.submittedAt; lsSet(state);
+  go("thanks");
+}
+function openMenu(){ document.getElementById("side").classList.add("open"); const s=document.createElement("div"); s.className="scrim"; document.body.appendChild(s); }
+function closeMenu(){ document.getElementById("side").classList.remove("open"); document.querySelector(".scrim")?.remove(); }
+window.addEventListener("beforeunload",()=>{ if(dirty) lsSet(state); });
+
+/* 啟動 */
+const saved=lsGet(); if(saved) state=Object.assign(state,saved);
+if(state.submitted) view={name:"thanks"};
+render();
+initRemote();
+</script>
+</body>
+</html>
